@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>US Healthcare Organizations Directory (2,400 Facilities · 2026-12-11)</title>
+  <meta name="description" content="Search 2,400 US hospitals, dental clinics, pharmacies, physical therapy and urgent care facilities from the CMS NPI Registry. Updated 2026-12-11." />
+  <link rel="canonical" href="https://minjuuuun.github.io/us-npi-healthcare-directory/" />
+  <style>
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #4b5563;
+  --border: #e5e7eb;
+  --accent: #0f5132;
+  --accent-soft: #ecfdf5;
+  --accent-hover: #0a3622;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header.top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.top-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 16px; color: var(--ink); letter-spacing: -0.01em; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 18px; font-size: 14px; font-weight: 500; }
+.hero { padding: 40px 0 28px; border-bottom: 1px solid var(--border); }
+.eyebrow {
+  display: inline-block; font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--accent); background: var(--accent-soft);
+  padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+}
+h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.025em; }
+.lead { margin: 0 0 22px; color: var(--muted); font-size: 16px; max-width: 720px; }
+.kpis {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px; margin: 20px 0 0;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+}
+.kpi .val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.cta-strip {
+  margin-top: 24px; background: #111827; color: #f9fafb; border-radius: 12px;
+  padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+}
+.cta-strip h2 { margin: 0 0 4px; font-size: 16px; color: #ffffff; }
+.cta-strip p { margin: 0; font-size: 13px; color: #d1d5db; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-block; padding: 9px 15px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  border: 1px solid transparent; cursor: pointer;
+}
+.btn-primary { background: #10b981; color: #052e16; }
+.btn-primary:hover { background: #34d399; text-decoration: none; }
+.btn-ghost { background: transparent; color: #f9fafb; border-color: #4b5563; }
+.btn-ghost:hover { border-color: #9ca3af; text-decoration: none; }
+main { padding: 32px 0 56px; }
+.section-title { font-size: 20px; font-weight: 700; margin: 0 0 14px; letter-spacing: -0.015em; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;
+}
+.controls input, .controls select {
+  padding: 10px 13px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); font-size: 14px; color: var(--ink);
+}
+.controls input { flex: 1 1 260px; }
+.table-wrap {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+th { background: #f9fafb; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+.badge {
+  display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px;
+  background: #f3f4f6; color: #374151; margin: 2px 4px 2px 0; white-space: nowrap;
+}
+.badge-a { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.grid-links {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 36px;
+}
+.card-link {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; font-size: 14px; color: var(--ink);
+}
+.card-link:hover { border-color: var(--accent); text-decoration: none; }
+.card-link .cnt { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta-note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+footer {
+  border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted);
+}
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "US Healthcare Organizations Directory (2026-12-11)", "description": "2,400 NPPES NPI-2 healthcare organizations in 20 states.", "license": "https://www.usa.gov/government-works", "dateModified": "2026-12-11", "url": "https://minjuuuun.github.io/us-npi-healthcare-directory/"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./index.html">US Healthcare <span>Directory</span></a>
+    <nav class="nav">
+      <a href="./index.html#search">Search</a>
+      <a href="./index.html#states">By State</a>
+      <a href="./index.html#types">By Facility Type</a>
+      <a href="https://github.com/Minjuuuun/kdata-b2b-mcp-server" target="_blank" rel="noopener">API / MCP</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">CMS NPPES Snapshot · 2026-12-11</span>
+    <h1>US Healthcare Organizations Directory</h1>
+    <p class="lead">Search <strong>2,400</strong> hospitals, dental clinics, pharmacies, physical therapy and urgent care facilities across the 20 largest US states, straight from the official NPI Registry. Organizations only, no personal contact data.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="val">2,400</div><div class="lbl">Facilities</div></div>
+      <div class="kpi"><div class="val">20</div><div class="lbl">States</div></div>
+      <div class="kpi"><div class="val">1,336</div><div class="lbl">Cities</div></div>
+      <div class="kpi"><div class="val">5</div><div class="lbl">Facility Types</div></div>
+    </div>
+    
+<div class="cta-strip">
+  <div>
+    <h2>Need the full CSV (2,400 facilities) or live NPPES API updates?</h2>
+    <p>Cleaned facility lists by state and type, ready for outreach research, market sizing and mapping.</p>
+  </div>
+  <div class="cta-btns">
+    <a class="btn btn-primary" href="https://kdataworks.gumroad.com/l/oggwhz" target="_blank" rel="noopener">Get Cleaned CSV Pack</a>
+    <a class="btn btn-ghost" href="https://github.com/Minjuuuun/kdata-b2b-mcp-server" target="_blank" rel="noopener">Connect via MCP / Apify API</a>
+  </div>
+</div>
+  </div>
+</section>
+<main class="wrap">
+  <section id="search" style="margin-bottom:40px;">
+    <h2 class="section-title">Instant Facility Lookup</h2>
+    <div class="controls">
+      <input id="sq" type="search" placeholder="Search name, city, ZIP or NPI (e.g. Houston, Methodist, 77030)..." />
+      <select id="sf"><option value="all">All facility types</option><option value="Hospital">Hospital</option><option value="Dental Clinic">Dental Clinic</option><option value="Pharmacy">Pharmacy</option><option value="Physical Therapy">Physical Therapy</option><option value="Urgent Care">Urgent Care</option></select>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Organization</th><th>City</th><th>State</th><th>Type</th></tr></thead>
+      <tbody id="sbody"><tr><td colspan="4" style="color:#6b7280;">Loading search index...</td></tr></tbody>
+    </table></div>
+    <p class="meta-note" id="smeta">Loading...</p>
+  </section>
+  <section id="states"><h2 class="section-title">Browse by State</h2><div class="grid-links"><a class="card-link" href="state/arizona.html"><span>Arizona</span><span class="cnt">120</span></a><a class="card-link" href="state/california.html"><span>California</span><span class="cnt">120</span></a><a class="card-link" href="state/colorado.html"><span>Colorado</span><span class="cnt">120</span></a><a class="card-link" href="state/florida.html"><span>Florida</span><span class="cnt">120</span></a><a class="card-link" href="state/georgia.html"><span>Georgia</span><span class="cnt">120</span></a><a class="card-link" href="state/illinois.html"><span>Illinois</span><span class="cnt">120</span></a><a class="card-link" href="state/indiana.html"><span>Indiana</span><span class="cnt">120</span></a><a class="card-link" href="state/maryland.html"><span>Maryland</span><span class="cnt">120</span></a><a class="card-link" href="state/massachusetts.html"><span>Massachusetts</span><span class="cnt">120</span></a><a class="card-link" href="state/michigan.html"><span>Michigan</span><span class="cnt">120</span></a><a class="card-link" href="state/missouri.html"><span>Missouri</span><span class="cnt">120</span></a><a class="card-link" href="state/new-jersey.html"><span>New Jersey</span><span class="cnt">120</span></a><a class="card-link" href="state/new-york.html"><span>New York</span><span class="cnt">120</span></a><a class="card-link" href="state/north-carolina.html"><span>North Carolina</span><span class="cnt">120</span></a><a class="card-link" href="state/ohio.html"><span>Ohio</span><span class="cnt">120</span></a><a class="card-link" href="state/pennsylvania.html"><span>Pennsylvania</span><span class="cnt">120</span></a><a class="card-link" href="state/tennessee.html"><span>Tennessee</span><span class="cnt">120</span></a><a class="card-link" href="state/texas.html"><span>Texas</span><span class="cnt">120</span></a><a class="card-link" href="state/virginia.html"><span>Virginia</span><span class="cnt">120</span></a><a class="card-link" href="state/washington.html"><span>Washington</span><span class="cnt">120</span></a></div></section>
+  <section id="types"><h2 class="section-title">Browse by Facility Type</h2><div class="grid-links"><a class="card-link" href="type/dental-clinic.html"><span>Dental Clinic</span><span class="cnt">480</span></a><a class="card-link" href="type/hospital.html"><span>Hospital</span><span class="cnt">480</span></a><a class="card-link" href="type/pharmacy.html"><span>Pharmacy</span><span class="cnt">480</span></a><a class="card-link" href="type/physical-therapy.html"><span>Physical Therapy</span><span class="cnt">480</span></a><a class="card-link" href="type/urgent-care.html"><span>Urgent Care</span><span class="cnt">480</span></a></div></section>
+</main>
+<script>
+let DATA = [];
+const sbody = document.getElementById('sbody'), smeta = document.getElementById('smeta');
+const sq = document.getElementById('sq'), sf = document.getElementById('sf');
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function render() {
+  const q = sq.value.trim().toLowerCase(), t = sf.value;
+  let hits = 0; const out = [];
+  for (const r of DATA) {
+    if (t !== 'all' && r[3] !== t) continue;
+    if (q && !(r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[4] + ' ' + r[5]).toLowerCase().includes(q)) continue;
+    hits++;
+    if (out.length < 60) out.push(`<tr><td><strong>${esc(r[0])}</strong><br><span class="meta-note">NPI ${esc(r[5])}</span></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><span class="badge badge-a">${esc(r[3])}</span></td></tr>`);
+  }
+  sbody.innerHTML = out.length ? out.join('') : '<tr><td colspan="4" style="color:#6b7280;">No matches. Try a city or browse by state below.</td></tr>';
+  smeta.textContent = `Showing ${out.length} of ${hits.toLocaleString()} matches (index: 2,400 facilities).`;
+}
+fetch('./search_index.json').then(r => r.json()).then(d => { DATA = d; render(); })
+  .catch(() => { sbody.innerHTML = '<tr><td colspan="4">Browse by state below.</td></tr>'; });
+sq.addEventListener('input', render); sf.addEventListener('change', render);
+</script>
+<footer>
+  <div class="wrap">
+    <p>Data source: CMS NPPES NPI Registry (public API), organizations (NPI-2) only, snapshot <strong>2026-12-11</strong>. Public U.S. government data. This directory lists facility name and practice-location address only; no phone numbers or individual-provider data. Not medical advice; verify details with the facility.</p>
+    <p>Maintained by <a href="https://apify.com/kdata-works" target="_blank" rel="noopener">kdata-works</a> · <a href="https://github.com/Minjuuuun/kdata-b2b-mcp-server" target="_blank" rel="noopener">Open-Source MCP Server</a> · <a href="https://kdataworks.gumroad.com/l/oggwhz" target="_blank" rel="noopener">Cleaned B2B Data Packs</a></p>
+  </div>
+</footer>
+</body>
+</html>
